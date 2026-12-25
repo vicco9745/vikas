@@ -158,6 +158,7 @@ body.dark #noteSave{color:#000}
 .simple .history-header #clearHistoryBtn{display:flex}
 .drawing .history-header .pen-tool{display:flex}
 .drawing .history-header #histMore,.drawing .history-header #pdfBtn,.drawing .history-header #penBtn,.drawing .history-header #clearHistoryBtn{display:none}
+#moreBtn .set-ic{color:var(--text)}
 </style>
 </head>
 <body>
@@ -168,7 +169,7 @@ body.dark #noteSave{color:#000}
   <div class="topbar">
     <button class="icon-btn" id="noteBack"><span class="material-symbols-outlined">arrow_back</span></button>
     <div class="topbar-spacer"></div>
-    <button class="icon-btn" id="moreBtn"><span class="material-symbols-outlined">more_horiz</span></button>
+    <button class="icon-btn" id="moreBtn"><svg class="set-ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M19.37 10.16L21.88 10.44L21.88 13.56L19.37 13.84L18.51 15.91L20.09 17.88L17.88 20.09L15.91 18.51L13.84 19.37L13.56 21.88L10.44 21.88L10.16 19.37L8.09 18.51L6.12 20.09L3.91 17.88L5.49 15.91L4.63 13.84L2.12 13.56L2.12 10.44L4.63 10.16L5.49 8.09L3.91 6.12L6.12 3.91L8.09 5.49L10.16 4.63L10.44 2.12L13.56 2.12L13.84 4.63L15.91 5.49L17.88 3.91L20.09 6.12L18.51 8.09Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
     <div id="moreMenu"><button class="icon-btn" id="menuHistory"><span class="material-symbols-outlined">history</span></button><button class="icon-btn" id="menuCalc"><svg viewBox="0 0 24 24" width="27" height="27"><circle cx="6.5" cy="6.5" r="5" fill="#1e88e5"/><text x="6.5" y="9.3" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">+</text><circle cx="17.5" cy="6.5" r="5" fill="#8e24aa"/><text x="17.5" y="9.3" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">−</text><circle cx="6.5" cy="17.5" r="5" fill="#00897b"/><text x="6.5" y="20.3" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">×</text><circle cx="17.5" cy="17.5" r="5" fill="#43a047"/><text x="17.5" y="20.3" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">=</text></svg></button><button class="icon-btn" id="menuPdf"><span class="material-symbols-outlined">download</span></button><button class="icon-btn" id="menuPen"><span class="material-symbols-outlined">edit</span></button></div>
     <button class="icon-btn" id="historyToggleBtn">
       <span class="material-symbols-outlined">history</span>
