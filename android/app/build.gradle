@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' version '8.5.0' }
+android {
+  namespace 'com.vikko.calc'
+  compileSdk 34
+  defaultConfig { applicationId 'com.vikko.calc'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+}
+dependencies { implementation 'androidx.core:core:1.13.1' }
