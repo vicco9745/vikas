@@ -18,6 +18,9 @@ public class Main extends Activity {
     super.onCreate(b);
     w = new WebView(this);
     setContentView(w);
+    getWindow().setStatusBarColor(0xFFFFFFFF);
+    getWindow().setNavigationBarColor(0xFFFFFFFF);
+    getWindow().getDecorView().setSystemUiVisibility(0x2010);
     w.getSettings().setJavaScriptEnabled(true);
     w.getSettings().setDomStorageEnabled(true);
     w.getSettings().setAllowFileAccess(true);
