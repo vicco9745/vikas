@@ -35,7 +35,7 @@ self.addEventListener('fetch', function(e) {
   var url = new URL(e.request.url);
   if (url.origin === location.origin) {
     // net ho to nayi file, na ho to saved file
-    e.respondWith(fetch(e.request).then(function(res) { return save(e.request, res); })
+    e.respondWith(fetch(e.request, { cache: "no-cache" }).then(function(res) { return save(e.request, res); })
       .catch(function() { return caches.match(e.request, { ignoreSearch: true }); }));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     e.respondWith(caches.match(e.request).then(function(hit) {
