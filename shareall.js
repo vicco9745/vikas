@@ -101,3 +101,7 @@ if (window.AndroidApp) (function () {
     });
   });
 })();
+
+document.addEventListener('click', function (e) {
+  if (e.target.id === 'noteBox') e.stopPropagation();
+}, true);
