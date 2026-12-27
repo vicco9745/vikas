@@ -139,3 +139,39 @@ document.addEventListener('click', function (e) {
     + '#noteBox #noteSave{font-size:15px;padding:9px;border-radius:10px}';
   document.head.appendChild(st);
 })();
+
+(function () {
+  var card = document.getElementById('noteCard');
+  if (!card || document.getElementById('noteTitle')) return;
+  function make(tag, id, text) {
+    var e = document.createElement(tag);
+    e.id = id;
+    e.textContent = text;
+    return e;
+  }
+  var total = make('div', 'noteTotal', '');
+  [make('div', 'noteTitle', 'Hisaab save karein?'), make('div', 'noteHint', 'Is hisaab ka jawab:'), total, make('div', 'noteLabel', 'Naam')]
+    .forEach(function (e) { card.insertBefore(e, noteInput); });
+  var row = make('div', 'noteRow', '');
+  var skip = make('button', 'noteSkip', 'Bina naam');
+  skip.onclick = function () { document.getElementById('noteClose').click(); };
+  row.appendChild(skip);
+  row.appendChild(document.getElementById('noteSave'));
+  card.appendChild(row);
+  new MutationObserver(function () { total.textContent = '= ' + resultDiv.innerText; })
+    .observe(noteBox, { attributes: true, attributeFilter: ['class'] });
+  var st = document.createElement('style');
+  var c = '#noteBox #noteCard ';
+  st.textContent = '#noteBox{padding:6vh 20px 0;align-items:flex-start}'
+    + '#noteBox #noteCard{max-width:400px;padding:22px 24px 20px;gap:0;border-radius:26px}'
+    + c + '#noteClose{display:none}'
+    + c + '#noteTitle{font:700 22px var(--fb);color:var(--text);margin-bottom:14px}'
+    + c + '#noteHint,' + c + '#noteLabel{font-size:15px;color:var(--sub)}'
+    + c + '#noteTotal{font:700 28px var(--fb);color:var(--text);margin:2px 0 14px;word-break:break-all}'
+    + c + '#noteInput{margin-top:6px;border:0;border-radius:14px;background:var(--surf);padding:16px;font-size:16px}'
+    + c + '#noteRow{display:flex;gap:12px;margin-top:20px}'
+    + c + '#noteRow button{flex:1;padding:12px;border-radius:40px;font:600 15px var(--fb);cursor:pointer}'
+    + c + '#noteSkip{background:var(--card);color:var(--text);border:1.5px solid var(--dim2)}'
+    + c + '#noteSave{background:var(--text);color:var(--card);border:0}';
+  document.head.appendChild(st);
+})();
