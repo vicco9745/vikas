@@ -25,7 +25,7 @@ public class Main extends Activity {
     w.getSettings().setDomStorageEnabled(true);
     w.getSettings().setAllowFileAccess(true);
     w.addJavascriptInterface(this, "AndroidApp");
-    w.loadUrl("file:///android_asset/index.html");
+    w.loadUrl("https://vicco9745.github.io/vikas/");
   }
 
   static String type(String name) { return name.endsWith(".pdf") ? "application/pdf" : "image/png"; }

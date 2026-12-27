@@ -45,3 +45,17 @@
     if (box.animate) box.animate([{ transform: 'translateX(' + (dx > 0 ? -100 : 100) + '%)' }, { transform: 'none' }], 220);
   });
 })();
+
+if (window.AndroidApp) (function () {
+  var send = function (fn, name, blob) {
+    var r = new FileReader();
+    r.onload = function () { AndroidApp[fn](name, r.result.split(',')[1]); };
+    r.readAsDataURL(blob);
+  };
+  saveFile = function (name, blob) { send('save', name, blob); };
+  Object.defineProperty(navigator, 'canShare', { configurable: true, value: function () { return true; } });
+  Object.defineProperty(navigator, 'share', { configurable: true, value: function (d) {
+    send('share', d.files[0].name, d.files[0]);
+    return Promise.resolve();
+  } });
+})();

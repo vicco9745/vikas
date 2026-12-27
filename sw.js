@@ -1,6 +1,6 @@
 // Offline support. Koi file badlo to 'calc-v1' ko 'calc-v2' kar do
-var CACHE = 'calc-v3';
-var FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+var CACHE = 'calc-v10';
+var FILES = ['./', 'shareall.js', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 var FONT_CSS = ['https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1', 'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=DM+Mono&family=DM+Sans:wght@400;500;600&display=swap'];
 
 self.addEventListener('install', function(e) {
