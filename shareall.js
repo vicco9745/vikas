@@ -175,3 +175,10 @@ document.addEventListener('click', function (e) {
     + c + '#noteSave{background:var(--text);color:var(--card);border:0}';
   document.head.appendChild(st);
 })();
+
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '#noteBox #noteCard #noteRow{justify-content:flex-end;gap:10px;margin-top:14px}'
+    + '#noteBox #noteCard #noteRow button{flex:none;min-width:96px;padding:7px 18px;font-size:14px}';
+  document.head.appendChild(st);
+})();
