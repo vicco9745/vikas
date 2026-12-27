@@ -86,10 +86,10 @@ if (window.AndroidApp) (function () {
         + '<button aria-label="Share" style="' + btn + '">' + svg + '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div>'
         + '<iframe style="flex:1;width:100%;border:0"></iframe>';
       var b = box.querySelectorAll('button'), f = box.querySelector('iframe');
-      b[0].onclick = function () { history.back(); };
+      b[0].onclick = close;
       b[1].onclick = function () {
         var url = new URL('privacy.html', location.href).href;
-        if (window.AndroidApp) location.href = 'https://wa.me/?text=' + encodeURIComponent(url);
+        if (window.AndroidApp) { var c = document.createElement('canvas'); c.width = 900; c.height = 190; var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 190); x.fillStyle = '#111'; x.font = '36px sans-serif'; x.fillText('Calculator: Guide and Privacy', 30, 70); x.font = '28px sans-serif'; x.fillText(url, 30, 130); AndroidApp.share('calculator-policy.png', c.toDataURL().split(',')[1]); }
         else if (navigator.share) navigator.share({ url: url }).catch(function () {});
       };
       f.onload = function () {
@@ -98,7 +98,6 @@ if (window.AndroidApp) (function () {
       };
       f.srcdoc = html;
       document.body.appendChild(box);
-      history.pushState({ policy: 1 }, '');
     });
   });
 })();
