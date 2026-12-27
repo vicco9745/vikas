@@ -1,46 +1,65 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculator: Guide and Privacy Policy</title>
+<title>Calculator: Guide and Privacy</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f3fa;color:#1c1c28;font-family:sans-serif;line-height:1.6}
-header{background:linear-gradient(135deg,#5457d6,#8e24aa);color:#fff;padding:20px 20px 30px;border-radius:0 0 28px 28px}
-header a{color:#fff;text-decoration:none;font-size:15px}h1{margin:14px 0 2px;font-size:26px}
-main{max-width:640px;margin:auto;padding:14px}
-section{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
-h2{margin:0 0 8px;font-size:18px;color:#5457d6}ul{margin:0;padding-left:20px}li{margin-bottom:6px}p{margin:6px 0}
-#social a{display:block;text-align:center;background:#5457d6;color:#fff;padding:12px;border-radius:12px;margin-top:8px;text-decoration:none}
-footer{text-align:center;color:#777;font-size:13px;padding:8px 0 24px}
-</style></head><body>
-<header><a href="index.html">&larr; Back</a><h1>Calculator</h1><p>हिसाब करो, नाम दो, संभालकर रखो</p></header>
-<main>
-<section><h2>🧮 साधारण और Scientific</h2><ul>
-<li>जोड़, घटाव, गुणा, भाग और % ।</li>
-<li>नीचे बाईं तरफ़ वाला icon scientific keys खोलता है।</li>
-<li><b>AC / C</b> से screen साफ़ होती है।</li></ul></section>
-<section><h2>🗂️ Card कैसे बनता है</h2><ul>
-<li>Calculator पर दाईं या बाईं तरफ़ swipe करो।</li>
-<li>हिसाब करके <b>=</b> दबाओ।</li>
-<li>नाम लिखो और <b>Save</b> दबाओ। तारीख और time अपने आप लगते हैं।</li></ul></section>
-<section><h2>📒 History और cards</h2><ul>
-<li>ऊपर दाईं तरफ़ वाले icon से history खुलती है।</li>
-<li>Card को दबाकर रखो: <b>Sab jodo, Share, Download, Delete</b>।</li>
-<li>तीन dot से: सारे cards share, PDF, pen और delete।</li>
-<li>Pen में 6 रंग, undo और redo हैं। निशान app बंद करने तक रहते हैं।</li>
-<li>Card वाला हिसाब saved रहता है, साधारण history app बंद होने तक।</li></ul></section>
-<section><h2>👥 किसके काम की</h2><p>दुकानदार, ठेकेदार, दूध और किराना वाले, students और घर का हिसाब।</p></section>
-<section><h2>🔒 Privacy Policy</h2>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#faf9f5;color:#1f1e1d;font:15px/1.6 sans-serif;padding:14px 16px 32px}
+main{max-width:560px;margin:auto}
+.back{display:inline-flex;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #e8e6df;align-items:center;justify-content:center;color:#1f1e1d}
+header{text-align:center;padding:6px 0 26px}
+h1{font:600 30px/1.3 Georgia,serif;margin-top:12px}
+header p,small,footer{color:#77746c}
+h2{font:600 13px sans-serif;letter-spacing:.06em;color:#8a867d;margin:22px 6px 8px}
+.card{background:#fff;border:1px solid #e8e6df;border-radius:20px;padding:0 16px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.row{display:flex;gap:14px;padding:15px 0;border-top:1px solid #f0eee8;color:inherit;text-decoration:none}
+.row:first-child{border-top:0}
+.row svg{flex:none;width:38px;height:38px;padding:8px;border-radius:12px;background:#eeeefb;color:#5457d6}
+b{display:block;font-size:15px}
+small{display:block;font-size:13.5px;line-height:1.55}
+.text{padding:16px;font-size:14px;color:#4a4843}
+.text p+p{margin-top:10px}
+footer{text-align:center;font-size:12.5px;margin-top:26px}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><main>
+<a class="back" href="index.html" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<header>
+<svg width="64" height="64" viewBox="0 0 24 24" style="stroke:none"><g><circle cx="7" cy="7" r="5" fill="#1e88e5"/><circle cx="17" cy="7" r="5" fill="#8e24aa"/><circle cx="7" cy="17" r="5" fill="#00897b"/><circle cx="17" cy="17" r="5" fill="#43a047"/></g><path stroke="#fff" stroke-width="1.3" d="M5 7h4M7 5v4M15 7h4M5.500 15.500l3 3M8.500 15.500l-3 3M15 16h4M15 18h4"/></svg>
+<h1>Calculator</h1><p>हिसाब करो, नाम दो, संभालकर रखो</p>
+</header>
+
+<h2>कैसे काम करता है</h2>
+<div class="card">
+<div class="row"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><div><b>साधारण और Scientific</b><small>नीचे बाईं तरफ़ वाले icon से scientific keys खुलती हैं।</small></div></div>
+<div class="row"><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><div><b>Swipe</b><small>दाईं या बाईं तरफ़ swipe करो, card वाला calculator खुलेगा।</small></div></div>
+<div class="row"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10"/></svg><div><b>Card बनाओ</b><small>हिसाब करके = दबाओ, नाम लिखो और Save करो। तारीख और time अपने आप लगते हैं।</small></div></div>
+<div class="row"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><div><b>History</b><small>ऊपर दाईं तरफ़ वाले icon से खुलती है।</small></div></div>
+<div class="row"><svg viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></svg><div><b>सब जोड़ो</b><small>Card को दबाकर रखो और सारे cards का total निकालो।</small></div></div>
+<div class="row"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4"/></svg><div><b>Share और PDF</b><small>एक card या सारे cards भेजो, या PDF download करो।</small></div></div>
+<div class="row"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><div><b>Pen से निशान</b><small>History पर 6 रंगों से लिखो। निशान app बंद करने तक रहते हैं।</small></div></div>
+</div>
+
+<h2>PRIVACY POLICY</h2>
+<div class="card text">
 <p>Developer आपका कोई personal data इकट्ठा या बेचता नहीं है। कोई account, ads या analytics नहीं है।</p>
 <p>हिसाब और नाम आपके phone में रहते हैं। App data हटाने या uninstall करने पर मिट सकते हैं।</p>
-<p><b>In English:</b> The developer does not collect or sell personal data. There is no account, advertising or analytics. Calculations stay on your device; Android backup, if on, may include them. Files are shared only when you tap Share or Download. The app loads from GitHub Pages and Google Fonts, which may receive technical data such as your IP address.</p>
-<p>Last updated: 26 December 2026. Developer: Vikko.</p></section>
-<section id="social"><h2>🌐 हमसे जुड़ें</h2></section>
+<p lang="en">The developer does not collect or sell personal data. There is no account, advertising or analytics. Calculations stay on your device; Android backup, if on, may include them. Files are shared only when you tap Share or Download. The app loads from GitHub Pages and Google Fonts, which may receive technical data such as your IP address.</p>
+<p><small>Last updated: 26 December 2026</small></p>
+</div>
+
+<h2>हमसे जुड़ें</h2>
+<div class="card" id="social"></div>
 <footer>Made in India by Vikko</footer>
 </main>
 <script>
 // yahan apne link daalo, khali wale nahi dikhenge
 var LINKS = { WhatsApp: '', Instagram: '', YouTube: '', Facebook: '' };
-var box = document.getElementById('social');
-function add(name, url) { var a = document.createElement('a'); a.href = url; a.textContent = name; box.appendChild(a); }
+function add(name, url) {
+  var a = document.createElement('a');
+  a.className = 'row'; a.href = url;
+  a.innerHTML = '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><div><b></b><small>खोलने के लिए दबाओ</small></div>';
+  a.querySelector('b').textContent = name;
+  document.getElementById('social').appendChild(a);
+}
 for (var k in LINKS) if (LINKS[k]) add(k, LINKS[k]);
 add('Help और सवाल', 'https://github.com/vicco9745/vikas/issues');
 </script>
