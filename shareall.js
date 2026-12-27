@@ -59,3 +59,46 @@ if (window.AndroidApp) (function () {
     return Promise.resolve();
   } });
 })();
+
+(function () {
+  var old = document.getElementById('menuPrivacy');
+  if (!old) return;
+  var link = old.cloneNode(true);
+  old.replaceWith(link);
+  var box = null;
+  var btn = 'width:44px;height:44px;border:0;background:none;color:inherit;flex:none;cursor:pointer';
+  var svg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">';
+  function close() { if (box) { box.remove(); box = null; } }
+  window.addEventListener('popstate', close);
+
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (box) return;
+    fetch('privacy.html').then(function (r) { return r.text(); }).then(function (html) {
+      if (box) return;
+      box = document.createElement('div');
+      box.id = 'policyBox';
+      box.style.cssText = 'position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#fff;color:#1f1e1d';
+      box.innerHTML = '<div style="display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid #e5e5e5">'
+        + '<button aria-label="Close" style="' + btn + '">' + svg + '<path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+        + '<div style="flex:1;min-width:0;line-height:1.35"><div style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Calculator: Guide and Privacy</div>'
+        + '<div style="font-size:13px;color:#666">' + location.hostname + '</div></div>'
+        + '<button aria-label="Share" style="' + btn + '">' + svg + '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div>'
+        + '<iframe style="flex:1;width:100%;border:0"></iframe>';
+      var b = box.querySelectorAll('button'), f = box.querySelector('iframe');
+      b[0].onclick = function () { history.back(); };
+      b[1].onclick = function () {
+        var url = new URL('privacy.html', location.href).href;
+        if (window.AndroidApp) location.href = 'https://wa.me/?text=' + encodeURIComponent(url);
+        else if (navigator.share) navigator.share({ url: url }).catch(function () {});
+      };
+      f.onload = function () {
+        var back = f.contentDocument.querySelector('.back');
+        if (back) back.style.display = 'none';
+      };
+      f.srcdoc = html;
+      document.body.appendChild(box);
+      history.pushState({ policy: 1 }, '');
+    });
+  });
+})();
