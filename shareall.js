@@ -105,3 +105,28 @@ if (window.AndroidApp) (function () {
 document.addEventListener('click', function (e) {
   if (e.target.id === 'noteBox') e.stopPropagation();
 }, true);
+
+(function () {
+  var card = document.getElementById('noteCard');
+  if (!card || document.getElementById('noteClose')) return;
+  var x = document.createElement('button');
+  x.id = 'noteClose';
+  x.setAttribute('aria-label', 'Close');
+  x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  card.insertBefore(x, card.firstChild);
+  var st = document.createElement('style');
+  st.textContent = '#noteBox{padding:14vh 12px 0}#noteCard{max-width:420px;padding:14px 20px 24px;gap:16px}'
+    + '#noteClose{align-self:flex-start;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;border:0;border-radius:50%;background:var(--surf);color:var(--text);cursor:pointer}'
+    + '#noteInput{font-size:18px;padding:18px}#noteSave{font-size:18px;padding:17px}';
+  document.head.appendChild(st);
+  x.addEventListener('click', function () {
+    storeSaved();
+    renderHistory();
+    noteInput.blur();
+    noteBox.classList.remove('show');
+  });
+  // box ke bahar tap karne se band na ho
+  document.addEventListener('click', function (e) {
+    if (e.target.id === 'noteBox') e.stopPropagation();
+  }, true);
+})();
