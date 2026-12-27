@@ -1,15 +1,47 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy - Calculator</title>
-<style>body{font-family:sans-serif;max-width:680px;margin:auto;padding:20px;line-height:1.6}a{color:#5457D6}</style>
-</head><body>
-<p><a href="index.html">&larr; Back</a></p>
-<h1>Privacy Policy</h1>
-<p>Last updated: 26 December 2026. Developer: Vikko.</p>
-<p>The developer does not collect or sell your personal data. There is no account, no ads and no analytics.</p>
-<p>Your calculations and names are stored on your device. Android backup, if turned on, may include app data.</p>
-<p>A PDF or image is shared only when you tap Download or Share.</p>
-<p>The app loads from GitHub Pages and uses Google Fonts, so GitHub and Google may receive technical data such as your IP address.</p>
-<p>You can delete history in the app, or clear its storage.</p>
-<p>Contact: <a href="https://github.com/vicco9745/vikas/issues">github.com/vicco9745/vikas/issues</a></p>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator: Guide and Privacy Policy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3fa;color:#1c1c28;font-family:sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#5457d6,#8e24aa);color:#fff;padding:20px 20px 30px;border-radius:0 0 28px 28px}
+header a{color:#fff;text-decoration:none;font-size:15px}h1{margin:14px 0 2px;font-size:26px}
+main{max-width:640px;margin:auto;padding:14px}
+section{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+h2{margin:0 0 8px;font-size:18px;color:#5457d6}ul{margin:0;padding-left:20px}li{margin-bottom:6px}p{margin:6px 0}
+#social a{display:block;text-align:center;background:#5457d6;color:#fff;padding:12px;border-radius:12px;margin-top:8px;text-decoration:none}
+footer{text-align:center;color:#777;font-size:13px;padding:8px 0 24px}
+</style></head><body>
+<header><a href="index.html">&larr; Back</a><h1>Calculator</h1><p>हिसाब करो, नाम दो, संभालकर रखो</p></header>
+<main>
+<section><h2>🧮 साधारण और Scientific</h2><ul>
+<li>जोड़, घटाव, गुणा, भाग और % ।</li>
+<li>नीचे बाईं तरफ़ वाला icon scientific keys खोलता है।</li>
+<li><b>AC / C</b> से screen साफ़ होती है।</li></ul></section>
+<section><h2>🗂️ Card कैसे बनता है</h2><ul>
+<li>Calculator पर दाईं या बाईं तरफ़ swipe करो।</li>
+<li>हिसाब करके <b>=</b> दबाओ।</li>
+<li>नाम लिखो और <b>Save</b> दबाओ। तारीख और time अपने आप लगते हैं।</li></ul></section>
+<section><h2>📒 History और cards</h2><ul>
+<li>ऊपर दाईं तरफ़ वाले icon से history खुलती है।</li>
+<li>Card को दबाकर रखो: <b>Sab jodo, Share, Download, Delete</b>।</li>
+<li>तीन dot से: सारे cards share, PDF, pen और delete।</li>
+<li>Pen में 6 रंग, undo और redo हैं। निशान app बंद करने तक रहते हैं।</li>
+<li>Card वाला हिसाब saved रहता है, साधारण history app बंद होने तक।</li></ul></section>
+<section><h2>👥 किसके काम की</h2><p>दुकानदार, ठेकेदार, दूध और किराना वाले, students और घर का हिसाब।</p></section>
+<section><h2>🔒 Privacy Policy</h2>
+<p>Developer आपका कोई personal data इकट्ठा या बेचता नहीं है। कोई account, ads या analytics नहीं है।</p>
+<p>हिसाब और नाम आपके phone में रहते हैं। App data हटाने या uninstall करने पर मिट सकते हैं।</p>
+<p><b>In English:</b> The developer does not collect or sell personal data. There is no account, advertising or analytics. Calculations stay on your device; Android backup, if on, may include them. Files are shared only when you tap Share or Download. The app loads from GitHub Pages and Google Fonts, which may receive technical data such as your IP address.</p>
+<p>Last updated: 26 December 2026. Developer: Vikko.</p></section>
+<section id="social"><h2>🌐 हमसे जुड़ें</h2></section>
+<footer>Made in India by Vikko</footer>
+</main>
+<script>
+// yahan apne link daalo, khali wale nahi dikhenge
+var LINKS = { WhatsApp: '', Instagram: '', YouTube: '', Facebook: '' };
+var box = document.getElementById('social');
+function add(name, url) { var a = document.createElement('a'); a.href = url; a.textContent = name; box.appendChild(a); }
+for (var k in LINKS) if (LINKS[k]) add(k, LINKS[k]);
+add('Help और सवाल', 'https://github.com/vicco9745/vikas/issues');
+</script>
 </body></html>
