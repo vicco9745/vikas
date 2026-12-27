@@ -29,3 +29,19 @@
     } else saveFile(file.name, file);
   });
 })();
+
+(function () {
+  var box = document.querySelector('.calc-app'), x = null, y = 0;
+  box.addEventListener('touchstart', function (e) {
+    x = e.touches.length === 1 ? e.touches[0].clientX : null;
+    y = e.touches[0].clientY;
+  }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x === null) return;
+    var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    x = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    setMode(!noteMode);
+    if (box.animate) box.animate([{ transform: 'translateX(' + (dx > 0 ? -100 : 100) + '%)' }, { transform: 'none' }], 220);
+  });
+})();
