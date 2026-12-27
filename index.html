@@ -166,6 +166,7 @@ body.dark #noteSave{color:#000}
 #moreBtn,#moreMenu{display:none}
 #historyToggleBtn{display:flex}
 #moreBtn,#moreMenu{display:none}
+.calc-app.note #menuPrivacy{display:none}
 </style>
 </head>
 <body>
@@ -173,7 +174,7 @@ body.dark #noteSave{color:#000}
 <div class="calc-app">
 
   <!-- TOPBAR -->
-  <div class="topbar">
+  <div class="topbar"><a class="icon-btn" id="menuPrivacy" href="privacy.html" aria-label="Privacy Policy"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--text)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.4 8.500-8 10-4.600-1.500-8-5-8-10V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></a>
     <button class="icon-btn" id="noteBack"><span class="material-symbols-outlined">arrow_back</span></button>
     <div class="topbar-spacer"></div>
     <button class="icon-btn" id="moreBtn"><svg class="set-ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M19.37 10.16L21.88 10.44L21.88 13.56L19.37 13.84L18.51 15.91L20.09 17.88L17.88 20.09L15.91 18.51L13.84 19.37L13.56 21.88L10.44 21.88L10.16 19.37L8.09 18.51L6.12 20.09L3.91 17.88L5.49 15.91L4.63 13.84L2.12 13.56L2.12 10.44L4.63 10.16L5.49 8.09L3.91 6.12L6.12 3.91L8.09 5.49L10.16 4.63L10.44 2.12L13.56 2.12L13.84 4.63L15.91 5.49L17.88 3.91L20.09 6.12L18.51 8.09Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
