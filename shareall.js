@@ -130,3 +130,12 @@ document.addEventListener('click', function (e) {
     if (e.target.id === 'noteBox') e.stopPropagation();
   }, true);
 })();
+
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '#noteBox #noteCard{padding:10px 16px 16px;gap:10px}'
+    + '#noteBox #noteClose{width:34px;height:34px}'
+    + '#noteBox #noteInput{font-size:15px;padding:9px 12px;border-radius:10px}'
+    + '#noteBox #noteSave{font-size:15px;padding:9px;border-radius:10px}';
+  document.head.appendChild(st);
+})();
