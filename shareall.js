@@ -182,3 +182,10 @@ document.addEventListener('click', function (e) {
     + '#noteBox #noteCard #noteRow button{flex:none;min-width:96px;padding:7px 18px;font-size:14px}';
   document.head.appendChild(st);
 })();
+
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '#noteBox #noteCard #noteRow{justify-content:space-between}'
+    + '#noteBox #noteCard #noteRow button{flex:none;min-width:100px;padding:6px 16px;font-size:14px}';
+  document.head.appendChild(st);
+})();
