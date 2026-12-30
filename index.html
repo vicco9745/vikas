@@ -1001,6 +1001,43 @@ updateDisplay();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function() {});
 </script>
 <script src="shareall.js"></script>
+<style id="exact">.result{max-height:30vh;overflow-y:auto}</style>
+<script>
+(function () {
+  var oldCalc = calc, oldFormat = format;
+  function exact(text){
+    var t=text.match(/(\d+\.?\d*|\.\d+)(E[+-]\d+)?|\S/g)||[],i=0;
+    function bad(){throw 0}
+    function add(a,b,s){return [a[0]*b[1]+s*b[0]*a[1],a[1]*b[1]]}
+    function sum(){var v=product();while(t[i]==='+'||t[i]==='-'){var s=t[i++]==='+'?1n:-1n;v=add(v,product(),s)}return v}
+    function product(){var v=unary(),o,b;while(i<t.length){o=t[i];
+      if(o==='×'||o==='/'||o==='÷')i++;else if(!(o==='('||(t[i-1]===')'&&/^[\d.]/.test(o))))break;
+      b=unary();
+      if(o==='/'||o==='÷'){if(!b[0])bad();v=[v[0]*b[1],v[1]*b[0]]}else v=[v[0]*b[0],v[1]*b[1]]}return v}
+    function unary(){if(t[i]==='-'){i++;var n=unary();return [-n[0],n[1]]}var v=atom();while(t[i]==='%'){i++;v=[v[0],v[1]*100n]}return v}
+    function atom(){var k=t[i++]||'';if(k==='('){var v=sum();if(t[i]===')')i++;else if(i<t.length)bad();return v}
+      var m=k.match(/^(\d*)\.?(\d*)(?:E([+-]\d+))?$/);if(!m||!(m[1]+m[2]))bad();
+      var e=Number(m[3]||0)-m[2].length;if(Math.abs(e)>1000)bad();var n=BigInt(m[1]+m[2]);
+      return e<0?[n,10n**BigInt(-e)]:[n*10n**BigInt(e),1n]}
+    var r=sum();if(i<t.length)bad();
+    var n=r[0],d=r[1];if(d<0n){n=-n;d=-d}
+    var neg=n<0n;if(neg)n=-n;
+    var q=(n*10n**10n*2n+d)/(d*2n),s=String(q).padStart(11,'0');
+    var out=(s.slice(0,-10)+'.'+s.slice(-10)).replace(/\.?0+$/,'');
+    return (neg&&q?'-':'')+out;
+  }
+  calc = function (text) { try { return exact(text); } catch (e) { return oldCalc(text); } };
+  format = function (n) { return typeof n === 'string' ? n : oldFormat(n); };
+  buildTotal = function () {
+    calcHistory = calcHistory.filter(function (h) { return !h.items; });
+    var items = calcHistory.filter(isCard).map(function (h) { return { name: h.name || 'Hisaab', exp: h.exp, res: h.res }; });
+    if (!items.length) return;
+    var total = format(calc(items.map(function (x) { return x.res; }).join('+')));
+    calcHistory.unshift({ name: 'Total', exp: '', res: total, time: Date.now(), items: items });
+  };
+  updateDisplay();
+})();
+</script>
 <style id="autofit">
 .expression.typing{font-size:44px;line-height:1.25;color:var(--text);max-height:none;flex:0 1 auto;min-height:0}
 </style>
