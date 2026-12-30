@@ -1052,9 +1052,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
     if (!typing) return;
     var size = 44;
     exprDiv.style.whiteSpace = 'nowrap';
-    while (exprDiv.scrollWidth > exprDiv.clientWidth && size > 22) {
-      exprDiv.style.fontSize = --size + 'px';
-    }
+    size = Math.max(24, Math.min(44, Math.round(44 - (exprDiv.scrollWidth / exprDiv.clientWidth - 1) * 14)));
+    exprDiv.style.fontSize = size + "px";
     exprDiv.style.whiteSpace = '';
     resultDiv.style.fontSize = Math.min(parseFloat(resultDiv.style.fontSize) || 28, 28) + 'px';
     exprDiv.scrollTop = exprDiv.scrollHeight;
