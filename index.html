@@ -1000,5 +1000,34 @@ updateDisplay();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function() {});
 </script>
 <script src="shareall.js"></script>
+<style id="autofit">
+.expression.typing{font-size:44px;line-height:1.25;color:var(--text);max-height:none;flex:0 1 auto;min-height:0}
+</style>
+<script>
+(function () {
+  function fit() {
+    var typing = !!expr && !justCalc && !exprDiv.classList.contains('breakdown');
+    exprDiv.classList.toggle('typing', typing);
+    exprDiv.style.fontSize = '';
+    exprDiv.style.whiteSpace = '';
+    resultDiv.style.color = typing ? 'var(--sub)' : '';
+    if (!typing) return;
+    var size = 44;
+    exprDiv.style.whiteSpace = 'nowrap';
+    while (exprDiv.scrollWidth > exprDiv.clientWidth && size > 22) {
+      exprDiv.style.fontSize = --size + 'px';
+    }
+    exprDiv.style.whiteSpace = '';
+    resultDiv.style.fontSize = Math.min(parseFloat(resultDiv.style.fontSize) || 28, 28) + 'px';
+    exprDiv.scrollTop = exprDiv.scrollHeight;
+  }
+  var watcher = new MutationObserver(fit);
+  [exprDiv, resultDiv].forEach(function (el) {
+    watcher.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
 </body>
 </html>
